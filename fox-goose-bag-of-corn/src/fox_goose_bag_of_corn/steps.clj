@@ -6,18 +6,20 @@
 (defn every-possible-next-from-*
   [from to]
   (fn [step]
-    (let [items-to-carry (set/difference (get step (step-key->index from))
-                                         #{:you :boat})
-          every-possible-step
-          (mapv (fn [carry-item]
-                  (-> step
-                      (update (step-key->index from)
-                              #(set/difference % #{:you carry-item}))
-                      (update (step-key->index to)
-                              #(set/union
-                                %
-                                (if carry-item #{:you carry-item} #{:you})))))
-                (conj items-to-carry nil))]
+    (let [items-to-carry      (set/difference (get step (step-key->index from))
+                                              #{:you :boat})
+          every-possible-step (mapv (fn [carry-item]
+                                      (->
+                                        step
+                                        (update
+                                         (step-key->index from)
+                                         #(set/difference % #{:you carry-item}))
+                                        (update (step-key->index to)
+                                                #(set/union %
+                                                            (if carry-item
+                                                              #{:you carry-item}
+                                                              #{:you})))))
+                                    (conj items-to-carry nil))]
       (->> every-possible-step
            (filter logic/boat-capacity-respected?)
            (filter logic/everyones-safe?)))))
