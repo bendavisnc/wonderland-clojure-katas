@@ -1,11 +1,13 @@
 (ns fox-goose-bag-of-corn.puzzle-test
-  (:require [clojure.test :refer :all]
-            [fox-goose-bag-of-corn.puzzle :refer :all]
-            [fox-goose-bag-of-corn.specs]
-            [clojure.spec.test.alpha :as stest]
-            [clojure.set]))
+  (:require ;; [fox-goose-bag-of-corn.alt-solutions.zip.puzzle :refer :all]
+    [fox-goose-bag-of-corn.puzzle :refer :all]
+    [fox-goose-bag-of-corn.alt-solutions.zip.specs]
+    [fox-goose-bag-of-corn.specs]
+    [clojure.test :refer :all]
+    [orchestra.spec.test :as spec-test]
+    [clojure.set]))
 
-(stest/instrument)
+(spec-test/instrument)
 
 (defn validate-move
   [step1 step2]
