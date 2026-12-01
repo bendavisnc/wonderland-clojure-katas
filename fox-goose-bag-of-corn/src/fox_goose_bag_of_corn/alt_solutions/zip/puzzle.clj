@@ -2,9 +2,10 @@
   "Builds up a search tree with clojure.zip
    Each iteration adds a new layer of leaves and checks if any contain the goal last step.
    Achieves breadth search behavior by first adding a closure (function) that is to be invoked to retrieve new step values."
-  (:require [fox-goose-bag-of-corn.logic :as logic]
-            [fox-goose-bag-of-corn.steps :as steps]
-            [clojure.zip :as zipper]))
+  (:require [clojure.pprint :as pprint]
+            [clojure.zip :as zipper]
+            [fox-goose-bag-of-corn.logic :as logic]
+            [fox-goose-bag-of-corn.steps :as steps]))
 
 (def start-pos [[[:fox :goose :corn :you] [:boat] []]])
 
@@ -40,10 +41,10 @@
     (add-leaves (zipper/insert-child z {:node-val (first next-steps)})
                 (rest next-steps))))
 
-(defn fn-replace
-  [n]
+(defn closure-leaf
+  [z]
   {:node-val
-   #(add-leaves n (steps/every-possible-next-step (leaf->prev-steps n)))})
+   #(add-leaves z (steps/every-possible-next-step (leaf->prev-steps z)))})
 
 
 (defn mapzipper
@@ -58,7 +59,7 @@
   (loop [z' z]
     (cond (zipper/end? z') (mapzipper (zipper/root z'))
           (leaf? z')       (recur (-> z'
-                                      (zipper/replace (fn-replace z'))
+                                      (zipper/replace (closure-leaf z'))
                                       zipper/next))
           :else            (recur (zipper/next z')))))
 

@@ -1,8 +1,6 @@
 (ns fox-goose-bag-of-corn.alt-solutions.zip.specs
   (:require [fox-goose-bag-of-corn.alt-solutions.zip.puzzle :as puzzle]
             [fox-goose-bag-of-corn.specs :as specs]
-            [fox-goose-bag-of-corn.steps :as fgbc-steps]
-            [fox-goose-bag-of-corn.logic :as logic]
             [clojure.spec.alpha :as spec]))
 
 
@@ -37,6 +35,18 @@
  :args (spec/cat :m
                  map?)
  :ret  ::zipper)
+
+(spec/def :closure-leaf/closure
+  (spec/fspec :args (spec/cat)
+              :ret  ::zipper))
+
+(spec/def :closure-leaf/node-val :closure-leaf/closure)
+
+
+(spec/fdef puzzle/closure-leaf
+ :args (spec/cat :z
+                 ::zipper)
+ :ret  (spec/keys :req-un [:closure-leaf/node-val]))
 
 (spec/fdef puzzle/expand-tree-phase1
  :args (spec/cat :z
