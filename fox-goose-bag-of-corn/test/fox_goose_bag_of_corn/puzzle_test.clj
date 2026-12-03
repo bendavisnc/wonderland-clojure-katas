@@ -1,9 +1,10 @@
 (ns fox-goose-bag-of-corn.puzzle-test
-  (:require
-    ;; [fox-goose-bag-of-corn.alt-solutions.zip.puzzle :refer :all]
-    [fox-goose-bag-of-corn.alt-solutions.funzip.puzzle :refer :all]
-    ;; [fox-goose-bag-of-corn.puzzle :refer :all]
+  (:require ;; [fox-goose-bag-of-corn.alt-solutions.zip.puzzle :refer :all]
+            ;; [fox-goose-bag-of-corn.alt-solutions.funzip.puzzle :refer
+            ;; :all]
+    [fox-goose-bag-of-corn.puzzle :refer :all]
     [fox-goose-bag-of-corn.alt-solutions.zip.specs]
+    [fox-goose-bag-of-corn.alt-solutions.funzip.specs]
     [fox-goose-bag-of-corn.specs]
     [clojure.test :refer :all]
     [orchestra.spec.test :as spec-test]

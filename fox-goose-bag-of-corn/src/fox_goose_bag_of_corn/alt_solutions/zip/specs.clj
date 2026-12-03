@@ -36,17 +36,16 @@
                  map?)
  :ret  ::zipper)
 
-(spec/def :closure-leaf/closure
+(spec/def ::closure-leaf-closure
   (spec/fspec :args (spec/cat)
               :ret  ::zipper))
 
-(spec/def :closure-leaf/node-val :closure-leaf/closure)
-
+(spec/def :zip-closure-leaf/node-val ::closure-leaf-closure)
 
 (spec/fdef puzzle/closure-leaf
  :args (spec/cat :z
                  ::zipper)
- :ret  (spec/keys :req-un [:closure-leaf/node-val]))
+ :ret  (spec/keys :req-un [:zip-closure-leaf/node-val]))
 
 (spec/fdef puzzle/expand-tree-phase1
  :args (spec/cat :z

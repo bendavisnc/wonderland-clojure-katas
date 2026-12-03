@@ -20,16 +20,19 @@
 
 (defn leaf? [z] (move-result/fail? (funzip/try-move-down-left z)))
 
-;;!zprint {:format :skip}
 (defn leaves
   [z]
   (loop [acc []
          z*  (funzip/stay z)]
     (cond (move-result/fail? z*)       acc
-          (leaf? (move-result/get z*)) (recur (conj acc (move-result/get z*))
-                                              (funzip/try-advance-preorder-depth-first (move-result/get z*)))
-          :else                        (recur acc
-                                              (funzip/try-advance-preorder-depth-first (move-result/get z*))))))
+          (leaf? (move-result/get z*)) (recur
+                                        (conj acc (move-result/get z*))
+                                        (funzip/try-advance-preorder-depth-first
+                                         (move-result/get z*)))
+          :else                        (recur
+                                        acc
+                                        (funzip/try-advance-preorder-depth-first
+                                         (move-result/get z*))))))
 
 (defn leaf->prev-steps
   [z]
