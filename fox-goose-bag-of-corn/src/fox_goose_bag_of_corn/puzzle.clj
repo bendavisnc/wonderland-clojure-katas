@@ -1,5 +1,6 @@
 (ns fox-goose-bag-of-corn.puzzle
-  (:require [fox-goose-bag-of-corn.logic :as logic]
+  (:require [clojure.pprint :as pprint]
+            [fox-goose-bag-of-corn.logic :as logic]
             [fox-goose-bag-of-corn.steps :as steps])
   (:import (clojure.lang PersistentQueue)))
 
@@ -22,3 +23,5 @@
                                                      ;; step is the goal.
        first ;; Return the found queue's most recent sequence of steps.
        first))
+
+(defn -main [& _] (time (pprint/pprint (river-crossing-plan))))

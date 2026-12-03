@@ -83,3 +83,5 @@
     (if-let [found-result' (found-result z)]
       found-result'
       (recur (build-up-tree z)))))
+
+(defn -main [& _] (time (pprint/pprint (river-crossing-plan))))
