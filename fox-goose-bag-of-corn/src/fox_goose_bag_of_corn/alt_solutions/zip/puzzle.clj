@@ -66,12 +66,14 @@
 (defn expand-tree-phase2
   [z]
   (loop [z' z]
-    (cond (zipper/end? z') (mapzipper (zipper/root z'))
-          (fn? (:node-val (zipper/node z')))
-          (recur (zipper/replace z'
-                                 (zipper/node (.invoke (:node-val (zipper/node
-                                                                   z'))))))
-          :else (recur (zipper/next z')))))
+    (cond (zipper/end? z')                   (mapzipper (zipper/root z'))
+          (fn? (:node-val (zipper/node z'))) (recur (zipper/replace
+                                                     z'
+                                                     (zipper/node (.invoke
+                                                                   (:node-val
+                                                                    (zipper/node
+                                                                     z'))))))
+          :else                              (recur (zipper/next z')))))
 
 (defn build-up-tree [z] (expand-tree-phase2 (expand-tree-phase1 z)))
 

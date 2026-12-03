@@ -59,16 +59,17 @@
   {:node-val
    #(add-leaves n (steps/every-possible-next-step (leaf->prev-steps n)))})
 
-;;!zprint {:format :skip}
 (defn expand-tree-phase1
   [z]
   (loop [z* (funzip/stay z)]
-    (cond (move-result/fail? z*)          (funzip/move-to-top (:origin z*))
-          (leaf? (move-result/get z*))    (recur (-> z*
-                                                     move-result/get
-                                                     (funzip/set (closure-leaf (move-result/get z*)))
-                                                     funzip/try-advance-preorder-depth-first))
-          :else                           (recur (funzip/try-advance-preorder-depth-first (move-result/get z*))))))
+    (cond (move-result/fail? z*) (funzip/move-to-top (:origin z*))
+          (leaf? (move-result/get z*))
+          (recur (-> z*
+                     move-result/get
+                     (funzip/set (closure-leaf (move-result/get z*)))
+                     funzip/try-advance-preorder-depth-first))
+          :else (recur (funzip/try-advance-preorder-depth-first (move-result/get
+                                                                 z*))))))
 
 (defn expand-tree-phase2
   [z]
@@ -77,8 +78,8 @@
           (fn? (:node-val (:focus (move-result/get z*))))
           (let [closure-node (:focus (.invoke (:node-val
                                                (:focus (move-result/get z*)))))
-                z'  (move-result/get z*)
-                z'' (funzip/set z' closure-node)]
+                z'           (move-result/get z*)
+                z''          (funzip/set z' closure-node)]
             (recur (funzip/stay z'')))
           :else (recur (funzip/try-advance-preorder-depth-first (move-result/get
                                                                  z*))))))

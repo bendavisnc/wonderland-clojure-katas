@@ -27,7 +27,7 @@
  :ret  (spec/nilable ::specs/steps))
 
 (spec/fdef puzzle/add-leaves
- :args (spec/cat :z ::zipper
+ :args (spec/cat :z          ::zipper
                  :next-steps ::specs/steps)
  :ret  ::zipper)
 
